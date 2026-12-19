@@ -188,7 +188,7 @@ app.get('/dashboard', authorization, async (req, res)=>{
     }
     console.log(joined_orgs);
     
-    res.json({found:true,joined_orgs})
+    res.json({found:true,joined_orgs,})
 })
 
 

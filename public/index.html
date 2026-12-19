@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="header">
+        <h1 id="logo">Trello</h1>
+    </div>
+    <div class="main">
+        <div class="signin-modal">
+            <h2>Sign Up / Sign In</h2>
+            <label for="username-field">username
+                <input type="text" id="username-field" placeholder="username" />
+            </label>
+            <label for="password-field">password
+                <input type="text" id="password-field" placeholder="password" />
+            </label>
+            <div>
+                <button id="signup" class="clicked" onclick="signup()">
+                    Sign up
+                </button>
+                <button id="signin" class="clicked" onclick="signin()">
+                    Sign in
+                </button>
+            </div>
+            <p id="auth-status"></p>
+        </div>
+
+        <div id="dashboard">
+            <h1>dashboard</h1>
+            <div id="joined-orgs">
+                <!-- <div class="card">
+                    <h3 class="card-title">Zomato</h3>
+                    <p class="card-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis voluptatum labore illo reprehenderit, eos numquam unde provident porro incidunt explicabo.</p>
+                    <span class="card-admin">Beman Kumar</span>
+                    <button id="org-1">Enter ></button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.22.0/axios.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

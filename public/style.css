@@ -58,7 +58,7 @@ button:hover{
     background-color: #b51052;
 }
 
-.signin-modal{
+.modal{
     margin-top:  4rem;
     width: 45%;
     margin:auto ;
@@ -78,6 +78,14 @@ button:hover{
     height: 24px;
 }
 
+#joined-orgs{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width:100%;
+
+}
+
 .card{
     display: flex;
     flex-direction: column;
@@ -89,8 +97,24 @@ button:hover{
     height: 15rem;
     overflow: hidden;
     background: #b51052;
+    margin: 2rem;
+
+
 }
 .card span{
     font-style: italic;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+.blue-card{
+    background: #28288b;
+}
+
+#show-create-orgs , #add-members-to-org-btn{
+    position: absolute;
+    right: 16px;
+    background: #28288b;
+    margin: 12px;
+    padding: 8px;
+}
+

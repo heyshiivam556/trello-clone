@@ -171,6 +171,10 @@ app.post('/add-members-to-org',authorization , async (req,res)=>{
 
 app.post('/create-board', authorization , async(req,res)=>{
     const userId = req.userId;
+    const title = req.body.title;
+    const description = req.body.description;
+
+    
 
 })
 
@@ -182,25 +186,42 @@ app.post('/create-issues' ,(req,res)=>{
 app.get('/dashboard', authorization, async (req, res)=>{
     const userId = req.userId;
     
-    const joined_orgs = await orgsModel.find({members: userId})
-    if(!joined_orgs){
-        res.json({found:false,message:'No Orgs joined'})
+    const joined_orgs = await orgsModel.find({
+        $or : [
+            {members:userId},
+            {admin:userId}
+        ]
+    })
+    if(joined_orgs === 0 ){
+        res.json({found:false,message:'No orgs Joined'})
     }
-    console.log(joined_orgs);
     
-    res.json({found:true,joined_orgs,})
+    
+    const data = await Promise.all(joined_orgs.map(async (organ) => (
+        {
+            title: organ.title,
+            description : organ.description,
+            _id : organ._id,
+            admin : await usersModel.find({_id:organ.admin}).select('-password'),
+            isAdmin: organ.admin.toString() === userId ? true : false
+        }
+    )))
+    
+    res.json({found:true,data})
 })
 
 
-app.get('/organisation',authorization,async (req,res)=>{
+app.get('/api/organisation',authorization,async (req,res)=>{
     const userId = req.userId;
     const orgs_id = req.query.orgs_id // queries also converts into string
     
-   const organisation = await orgsModel.findOne({_id : orgs_id})
+   const organisation = await orgsModel.findOne({_id :orgs_id})
     const isAdmin = organisation && organisation.admin.toString() === userId
-    
-    if(!isAdmin){
-        res.json({message:'You are not admin of this organisation!'})
+
+    console.log(orgs_id,typeof(orgs_id),organisation, isAdmin)
+
+    if(!organisation){
+        res.json({message:'not an organisation!'})
         return
     }
 
@@ -210,6 +231,12 @@ app.get('/organisation',authorization,async (req,res)=>{
         return user.username
     }))
 
+    res.json({
+        title: organisation.title,
+        description : organisation.description,
+        userList: isAdmin?userList:'not an admin',
+        isAdmin})
+
     // way - 2
     // const userList = await usersModel.find({_id : organisation.members}) // userList has all the member's object
     // members : userList.map(e => ({
@@ -218,12 +245,6 @@ app.get('/organisation',authorization,async (req,res)=>{
     //           }))
 
     
-    
-    res.json({
-        title: organisation.title,
-        description : organisation.description,
-        userList})
-
     // 1 -way
     // const userList = []
 
@@ -245,7 +266,7 @@ app.get('/organisation',authorization,async (req,res)=>{
     // })
     
 
-    res.json({...organisation,userList})
+    // res.json({...organisation,userList})
 })
 app.get('/boards',(req,res)=>{
 
@@ -295,6 +316,10 @@ app.delete('/members',authorization, async (req,res)=>{
 
 app.get('/',(req,res)=>{
     res.sendFile(path.join(__dirname,'public','index.html'))
-})
+}) 
+app.get('/organisation',(req,res)=>{
+    res.sendFile(path.join(__dirname,'public','organisation.html'))
+}) 
+
 
 app.listen(3000)

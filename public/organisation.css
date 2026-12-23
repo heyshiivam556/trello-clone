@@ -1,0 +1,18 @@
+
+.header{
+    display: absolute;
+}
+.main{
+    display: flex;
+    margin-top: 6rem;
+    
+}
+
+.boards{
+    width:70%;
+    border: 2px solid red;
+}
+.user-list-sidebar{
+    border: 2px solid red;
+    width:30%
+}
